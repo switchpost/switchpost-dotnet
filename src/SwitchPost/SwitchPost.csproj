@@ -12,4 +12,7 @@
     <PackageProjectUrl>https://github.com/switchpost/switchpost-dotnet</PackageProjectUrl>
     <RepositoryUrl>https://github.com/switchpost/switchpost-dotnet</RepositoryUrl>
   </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SwitchPost.Tests" />
+  </ItemGroup>
 </Project>
