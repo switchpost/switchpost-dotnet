@@ -6,7 +6,7 @@ public sealed class ListParams
 	public int? Offset { get; init; }
 }
 
-public sealed class CursorListParams
+public class CursorListParams
 {
 	public int? Limit { get; init; }
 	public string? After { get; init; }
