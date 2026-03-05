@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SwitchPost.Extensions.DependencyInjection/SwitchPost.Extensions.DependencyInjection.csproj" />
+    <Project Path="src/SwitchPost/SwitchPost.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SwitchPost.Tests/SwitchPost.Tests.csproj" />
+  </Folder>
+</Solution>
