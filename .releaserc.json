@@ -1,0 +1,18 @@
+{
+  "branches": ["main"],
+  "plugins": [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    ["@semantic-release/exec", {
+      "prepareCmd": "sed -i 's/<Version>.*<\\/Version>/<Version>${nextRelease.version}<\\/Version>/' src/SwitchPost/SwitchPost.csproj src/SwitchPost.Extensions.DependencyInjection/SwitchPost.Extensions.DependencyInjection.csproj"
+    }],
+    ["@semantic-release/git", {
+      "assets": [
+        "src/SwitchPost/SwitchPost.csproj",
+        "src/SwitchPost.Extensions.DependencyInjection/SwitchPost.Extensions.DependencyInjection.csproj"
+      ],
+      "message": "chore(release): ${nextRelease.version}"
+    }],
+    "@semantic-release/github"
+  ]
+}
