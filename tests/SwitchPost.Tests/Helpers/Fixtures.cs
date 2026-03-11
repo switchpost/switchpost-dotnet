@@ -8,19 +8,23 @@ public static class Fixtures
 		{
 			["id"] = "tsk_4K7fR9pLm2nQwXvY8cJH3",
 			["name"] = "send-email",
-			["endpoint_url"] = "https://example.com/api/send-email",
+			["executor"] = new Dictionary<string, object>
+			{
+				["type"] = "http",
+				["config"] = new Dictionary<string, object> { ["url"] = "https://example.com/api/send-email" },
+			},
 			["timeout_ms"] = 30000,
 			["retry_policy"] = new Dictionary<string, object>
 			{
 				["max_attempts"] = 3, ["initial_delay_ms"] = 1000,
 				["multiplier"] = 2.0, ["max_delay_ms"] = 60000,
 			},
-			["success_codes"] = new[] { 200, 201 },
-			["permanent_failure_codes"] = new[] { 400, 422 },
 			["store_response"] = true,
 			["max_concurrency"] = 10,
 			["rate_limit"] = new Dictionary<string, object> { ["max_per_second"] = 100 },
 			["result_ttl_seconds"] = 86400,
+			["default_delay_seconds"] = 0,
+			["idempotency_cooldown_seconds"] = 0,
 			["audit"] = new Dictionary<string, object>
 			{
 				["created_at"] = "2025-01-15T10:00:00Z", ["created_by"] = "prn_abc",
@@ -40,8 +44,13 @@ public static class Fixtures
 			["trigger_id"] = "trg_abc",
 			["status"] = "PENDING",
 			["max_attempts"] = 3,
-			["endpoint_url"] = "https://example.com/api/send-email",
+			["executor"] = new Dictionary<string, object>
+			{
+				["type"] = "http",
+				["config"] = new Dictionary<string, object> { ["url"] = "https://example.com/api/send-email" },
+			},
 			["priority"] = 0,
+			["scheduled_at"] = "2025-01-15T10:00:00Z",
 			["created"] = new Dictionary<string, object>
 			{
 				["created_at"] = "2025-01-15T10:00:00Z", ["created_by"] = "prn_abc",
