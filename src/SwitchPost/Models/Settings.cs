@@ -1,7 +1,7 @@
 namespace SwitchPost.Models;
 
 public sealed record TenantSettings(
-	int DefaultMaxAttempts, int DefaultInitialDelayMs,
+	int Version, int DefaultMaxAttempts, int DefaultInitialDelayMs,
 	string[]? WebhookAllowedDomains, bool OauthAutoProvisioning,
 	int ApiRateLimitPerMinute, int ApiRateLimitBurstSize,
 	int MaxBatchSize, int DefaultPriority, int? DefaultResultTtlSeconds);

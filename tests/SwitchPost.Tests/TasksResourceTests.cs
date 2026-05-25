@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json;
 using FluentAssertions;
 using SwitchPost.Errors;
 using SwitchPost.Tests.Helpers;
@@ -18,7 +19,7 @@ public class TasksResourceTests
 		result.Items.Should().HaveCount(1);
 		result.Items[0].Id.Should().Be("tsk_4K7fR9pLm2nQwXvY8cJH3");
 		result.Items[0].Name.Should().Be("send-email");
-		result.Items[0].EndpointUrl.Should().Be("https://example.com/api/send-email");
+		result.Items[0].Executor.Type.Should().Be("http");
 		result.Items[0].TimeoutMs.Should().Be(30000);
 		result.Items[0].RetryPolicy.MaxAttempts.Should().Be(3);
 	}
@@ -57,12 +58,12 @@ public class TasksResourceTests
 
 		var task = await client.Tasks.CreateAsync(new Models.CreateTaskParams
 		{
-			Name = "new-task", EndpointUrl = "https://example.com/api/new",
+			Name = "new-task",
+			Executor = new Models.TaskExecutor("http", JsonSerializer.SerializeToElement(new { url = "https://example.com/api/new" })),
 		});
 		task.Name.Should().Be("new-task");
 		handler.Calls[0].Method.Should().Be(HttpMethod.Post);
 		handler.Calls[0].Body.Should().Contain("\"name\":\"new-task\"");
-		handler.Calls[0].Body.Should().Contain("\"endpoint_url\":\"https://example.com/api/new\"");
 	}
 
 	[Fact]
